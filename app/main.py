@@ -36,15 +36,31 @@ def appliquer_lot(requete: LotRequest):
             },
         )
 
-    return {
-        "resultat": [
+    resultats = []
+    for valeur in requete.valeurs:
+        try:
+            if requete.operation == "factorielle" and type(valeur) is not int:
+                raise ValueError("La valeur doit être un entier")
+            if requete.operation == "inverser" and not isinstance(valeur, str):
+                raise ValueError("La valeur doit être une chaîne de caractères")
+
+            resultat = operation(valeur)
+        except ValueError as erreur:
+            resultat = None
+            message_erreur = str(erreur)
+        else:
+            message_erreur = None
+
+        resultats.append(
             {
                 "valeur": valeur,
-                "resultat": operation(valeur),
-                "erreur": None,
+                "resultat": resultat,
+                "erreur": message_erreur,
             }
-            for valeur in requete.valeurs
-        ],
+        )
+
+    return {
+        "resultat": resultats,
         "erreur": None,
         "version": "1.1.0",
     }
