@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from app.texte import est_palindrome, compter_voyelles, inverser
 from app.math import factorielle, est_premier
@@ -11,9 +12,42 @@ class LotRequest(BaseModel):
     valeurs: list[int | str]
 
 
+OPERATIONS_LOT = {
+    "factorielle": factorielle,
+    "inverser": inverser,
+}
+
+
 @app.get("/")
 def accueil():
     return {"message": "API fonctionnelle"}
+
+
+@app.post("/lot")
+def appliquer_lot(requete: LotRequest):
+    operation = OPERATIONS_LOT.get(requete.operation)
+    if operation is None:
+        return JSONResponse(
+            status_code=400,
+            content={
+                "resultat": None,
+                "erreur": f"Opération inconnue : {requete.operation}",
+                "version": "1.1.0",
+            },
+        )
+
+    return {
+        "resultat": [
+            {
+                "valeur": valeur,
+                "resultat": operation(valeur),
+                "erreur": None,
+            }
+            for valeur in requete.valeurs
+        ],
+        "erreur": None,
+        "version": "1.1.0",
+    }
 
 
 @app.get("/texte/palindrome") 
