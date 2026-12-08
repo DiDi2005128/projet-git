@@ -1,8 +1,14 @@
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 from app.texte import est_palindrome, compter_voyelles, inverser
 from app.math import factorielle, est_premier
 
 app = FastAPI()
+
+
+class LotRequest(BaseModel):
+    operation: str
+    valeurs: list[int | str]
 
 
 @app.get("/")
