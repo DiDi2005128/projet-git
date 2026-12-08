@@ -10,7 +10,10 @@ client = TestClient(app)
     ("operation", "valeurs", "resultats"),
     [
         ("factorielle", [3, 5], [6, 120]),
+        ("est_premier", [7, 8], [True, False]),
         ("inverser", ["bonjour", "salut"], ["ruojnob", "tulas"]),
+        ("compter_voyelles", ["Bonjour", "salut"], [3, 2]),
+        ("est_palindrome", ["radar", "chat"], [True, False]),
     ],
 )
 def test_lot_valide(operation, valeurs, resultats):

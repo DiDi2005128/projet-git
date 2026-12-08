@@ -1,3 +1,5 @@
+import pytest
+
 from app.math import factorielle, est_premier, pgcd
 
 def test_factorielle_normal():
@@ -7,10 +9,8 @@ def test_factorielle_limite():
     assert factorielle(0) == 1
 
 def test_factorielle_erreur():
-    try:
+    with pytest.raises(ValueError, match="Le nombre doit être positif"):
         factorielle(-1)
-    except ValueError as e:
-        assert str(e) == "Le nombre doit être positif"
 
 
 def test_est_premier_normal():

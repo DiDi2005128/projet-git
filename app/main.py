@@ -6,6 +6,8 @@ from app.math import factorielle, est_premier
 
 app = FastAPI()
 
+VERSION = "1.1.0"
+
 
 class LotRequest(BaseModel):
     operation: str
@@ -13,8 +15,16 @@ class LotRequest(BaseModel):
 
 
 OPERATIONS_LOT = {
-    "factorielle": factorielle,
-    "inverser": inverser,
+    "factorielle": (factorielle, int),
+    "est_premier": (est_premier, int),
+    "inverser": (inverser, str),
+    "compter_voyelles": (compter_voyelles, str),
+    "est_palindrome": (est_palindrome, str),
+}
+
+MESSAGES_TYPE = {
+    int: "La valeur doit être un entier",
+    str: "La valeur doit être une chaîne de caractères",
 }
 
 
@@ -25,26 +35,25 @@ def accueil():
 
 @app.post("/lot")
 def appliquer_lot(requete: LotRequest):
-    operation = OPERATIONS_LOT.get(requete.operation)
-    if operation is None:
+    entree = OPERATIONS_LOT.get(requete.operation)
+    if entree is None:
         return JSONResponse(
             status_code=400,
             content={
                 "resultat": None,
                 "erreur": f"Opération inconnue : {requete.operation}",
-                "version": "1.1.0",
+                "version": VERSION,
             },
         )
 
+    fonction, type_attendu = entree
     resultats = []
     for valeur in requete.valeurs:
         try:
-            if requete.operation == "factorielle" and type(valeur) is not int:
-                raise ValueError("La valeur doit être un entier")
-            if requete.operation == "inverser" and not isinstance(valeur, str):
-                raise ValueError("La valeur doit être une chaîne de caractères")
+            if type(valeur) is not type_attendu:
+                raise ValueError(MESSAGES_TYPE[type_attendu])
 
-            resultat = operation(valeur)
+            resultat = fonction(valeur)
         except ValueError as erreur:
             resultat = None
             message_erreur = str(erreur)
@@ -62,7 +71,7 @@ def appliquer_lot(requete: LotRequest):
     return {
         "resultat": resultats,
         "erreur": None,
-        "version": "1.1.0",
+        "version": VERSION,
     }
 
 
