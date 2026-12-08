@@ -1,3 +1,5 @@
+from typing import Any
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -11,7 +13,7 @@ VERSION = "1.1.0"
 
 class LotRequest(BaseModel):
     operation: str
-    valeurs: list[int | str]
+    valeurs: list[Any]
 
 
 OPERATIONS_LOT = {

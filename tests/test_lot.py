@@ -55,6 +55,20 @@ def test_lot_continue_apres_une_valeur_invalide():
     }
 
 
+def test_lot_type_invalide_ne_bloque_pas_les_autres():
+    response = client.post(
+        "/lot",
+        json={"operation": "factorielle", "valeurs": [3, 2.5, "a", 5]},
+    )
+
+    assert response.status_code == 200
+    resultats = response.json()["resultat"]
+    assert resultats[0]["resultat"] == 6
+    assert resultats[1]["erreur"] == "La valeur doit être un entier"
+    assert resultats[2]["erreur"] == "La valeur doit être un entier"
+    assert resultats[3]["resultat"] == 120
+
+
 def test_lot_operation_inconnue():
     response = client.post(
         "/lot",
