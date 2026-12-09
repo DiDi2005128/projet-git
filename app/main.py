@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from app.texte import est_palindrome, compter_voyelles, inverser
-from app.conversion import celsius_fahrenheit, km_miles, euros_devise
+from app.conversion import celsius_fahrenheit, km_miles, euros_devise, kg_livres
 from app.math import factorielle, est_premier
 from app.reponse import ok, enregistrer_handlers
 
@@ -135,6 +135,14 @@ def convertir_euros(montant: float, devise: str):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
+@app.get("/conversion/kg-livres")
+def convertir_kg_livres(kg: float):
+    try:
+        resultat = kg_livres(kg)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return {"kg": kg, "livres": resultat}
+ 
 @app.get("/math/factorielle")
 def factorielle_endpoint(n: int = 0):
     if n < 0:
