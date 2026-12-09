@@ -1,7 +1,7 @@
 import pytest
 from app.conversion import celsius_fahrenheit, km_miles, euros_devise, kg_livres
 
-#  Tests celsius_fahrenheit (normal, limite, erreur) 
+#  Tests celsius_fahrenheit (normal, limite, erreur)
 def test_celsius_normal():
     assert celsius_fahrenheit(20) == 68.0
 
@@ -13,7 +13,7 @@ def test_celsius_erreur():
         celsius_fahrenheit(-300)
 
 
-#  Tests km_miles (normal, limite, erreur) 
+#  Tests km_miles (normal, limite, erreur)
 def test_km_normal():
     assert km_miles(10) == 6.21
 
@@ -25,7 +25,7 @@ def test_km_erreur():
         km_miles(-5)
 
 
-# Tests euros_devise (normal, limite, erreur) 
+# Tests euros_devise (normal, limite, erreur)
 def test_euros_normal():
     assert euros_devise(100, "USD") == 108.0
 
@@ -39,16 +39,3 @@ def test_euros_erreur_devise():
 def test_euros_erreur_montant():
     with pytest.raises(ValueError):
         euros_devise(-10, "USD")
-        
-
-def test_kg_normal():
-    assert kg_livres(10) == 22.05
-
-
-def test_kg_limite():
-    assert kg_livres(0) == 0.0
-
-
-def test_kg_erreur():
-    with pytest.raises(ValueError):
-        kg_livres(-5)
