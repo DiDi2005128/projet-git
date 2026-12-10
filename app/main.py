@@ -135,6 +135,14 @@ def convertir_euros(montant: float, devise: str):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
+@app.get("/conversion/kg-livres")
+def convertir_kg_livres(kg: float):
+    try:
+        resultat = kg_livres(kg)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return {"kg": kg, "livres": resultat}
+ 
 @app.get("/math/factorielle")
 def factorielle_endpoint(n: int = 0):
     if n < 0:

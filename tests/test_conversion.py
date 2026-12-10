@@ -1,5 +1,5 @@
 import pytest
-from app.conversion import celsius_fahrenheit, km_miles, euros_devise
+from app.conversion import celsius_fahrenheit, km_miles, euros_devise, kg_livres
 
 #  Tests celsius_fahrenheit (normal, limite, erreur)
 def test_celsius_normal():

@@ -22,3 +22,7 @@ def euros_devise(montant, devise):
     if devise not in taux:
         raise ValueError("Devise inconnue")
     return round(montant * taux[devise], 2)
+def kg_livres(kg: float) -> float:
+    if kg < 0:
+        raise ValueError("Le poids ne peut pas être négatif")
+    return round(kg * 2.20462, 2)
