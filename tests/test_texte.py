@@ -1,4 +1,4 @@
-from app.texte import est_palindrome, compter_voyelles, inverser
+from app.texte import compter_voyelles, est_palindrome, inverser
 
 
 def test_est_palindrome_normal():

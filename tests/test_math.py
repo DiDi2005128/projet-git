@@ -1,6 +1,7 @@
 import pytest
 
-from app.math import factorielle, est_premier, pgcd
+from app.math import est_premier, factorielle, pgcd
+
 
 def test_factorielle_normal():
     assert factorielle(5) == 120
