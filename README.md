@@ -73,6 +73,7 @@ L'application expose ces routes FastAPI :
 
 ### Accueil
 - `GET /`
+- `GET /sante` — état de l'API → `{"statut": "ok"}`
 
 ### Texte
 - `GET /texte/palindrome?texte=radar`
@@ -87,8 +88,7 @@ L'application expose ces routes FastAPI :
 ### Mathématiques
 - `GET /math/factorielle?n=5`
 - `GET /math/premier?n=7`
-
-> Le calcul de PGCD est implémenté dans le module `app.math` mais n'est pas exposé comme route HTTP dans `app/main.py` pour l'instant.
+- `GET /pgcd?a=12&b=18` — PGCD de deux entiers → `{"resultat": 6}` (400 si invalide)
 
 ### Traitement par lot
 
