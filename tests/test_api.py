@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -39,3 +40,23 @@ def test_inverser_route_vide():
     assert r.status_code == 400
     assert r.json()["resultat"] is None
     assert r.json()["erreur"] == "Le texte ne peut pas être vide"
+
+
+URLS = [
+    "/",
+    "/sante",
+    "/pgcd?a=12&b=18",
+    "/math/factorielle?n=5",
+    "/math/premier?n=7",
+    "/conversion/celsius-fahrenheit?celsius=0",
+    "/conversion/km-miles?km=10",
+    "/conversion/kg-livres?kg=5",
+]
+
+@pytest.mark.parametrize("url", URLS)
+def test_format_commun(url):
+    r = client.get(url)
+    assert r.status_code == 200
+    corps = r.json()
+    assert set(corps) == {"resultat", "erreur", "version"}
+    assert corps["erreur"] is None
