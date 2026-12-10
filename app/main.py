@@ -6,13 +6,13 @@ from pydantic import BaseModel
 
 from app.conversion import celsius_fahrenheit, euros_devise, kg_livres, km_miles
 from app.math import est_premier, factorielle, pgcd
-from app.reponse import enregistrer_handlers, ok
+from app.reponse import VERSION, enregistrer_handlers, fail, ok
 from app.texte import compter_voyelles, est_palindrome, inverser
 
 app = FastAPI()
 enregistrer_handlers(app)
 
-VERSION = "1.1.0"
+
 
 
 class LotRequest(BaseModel):
@@ -43,14 +43,7 @@ def accueil():
 def appliquer_lot(requete: LotRequest):
     entree = OPERATIONS_LOT.get(requete.operation)
     if entree is None:
-        return JSONResponse(
-            status_code=400,
-            content={
-                "resultat": None,
-                "erreur": f"Opération inconnue : {requete.operation}",
-                "version": VERSION,
-            },
-        )
+        return fail(f"Opération inconnue : {requete.operation}", 400)
 
     fonction, type_attendu = entree
     resultats = []
@@ -74,11 +67,7 @@ def appliquer_lot(requete: LotRequest):
             }
         )
 
-    return {
-        "resultat": resultats,
-        "erreur": None,
-        "version": VERSION,
-    }
+    return ok(resultats)
 
 
 @app.get("/texte/palindrome") 
@@ -114,7 +103,7 @@ def inverser_texte(texte: str = ""):
 def convertir_celsius(celsius: float):
     try:
         resultat = celsius_fahrenheit(celsius)
-        return {"celsius": celsius, "fahrenheit": resultat}
+        return ok({"celsius": celsius, "fahrenheit": resultat})
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -123,7 +112,7 @@ def convertir_celsius(celsius: float):
 def convertir_km(km: float):
     try:
         resultat = km_miles(km)
-        return {"km": km, "miles": resultat}
+        return ok({"km": km, "miles": resultat})
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -132,7 +121,7 @@ def convertir_km(km: float):
 def convertir_euros(montant: float, devise: str):
     try:
         resultat = euros_devise(montant, devise)
-        return {"montant": montant, "devise": devise, "resultat": resultat}
+        return ok({"montant": montant, "devise": devise, "resultat": resultat})
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -142,35 +131,35 @@ def convertir_kg_livres(kg: float):
         resultat = kg_livres(kg)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
-    return {"kg": kg, "livres": resultat}
+    return ok({"kg": kg, "livres": resultat})
  
 @app.get("/math/factorielle")
 def factorielle_endpoint(n: int = 0):
     if n < 0:
         raise HTTPException(status_code=400, detail="Le nombre doit être positif")
-    return {
+    return ok({
         "nombre": n,
         "factorielle": factorielle(n)
-    }
+    })
 
 @app.get("/math/premier")
 def premier(n: int = 0):
     if n < 0:
         raise HTTPException(status_code=400, detail="Le nombre doit être positif")
-    return {
+    return ok({
         "nombre": n,
         "est_premier": est_premier(n)
-    }
+    })
 
 
 @app.get("/pgcd")
 def route_pgcd(a: int, b: int):
     try:
-        return {"a": a, "b": b, "resultat": pgcd(a, b)}
+        return ok({"a": a, "b": b, "resultat": pgcd(a, b)})
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
 
 @app.get("/sante")
 def sante():
-    return {"statut": "ok"}
+    return ok({"statut": "ok"})
