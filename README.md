@@ -1,3 +1,5 @@
+![CI](https://github.com/DiDi2005128/projet-git/actions/workflows/ci.yml/badge.svg)
+
 # projet-git
 
 Projet Python basé sur une API FastAPI qui expose des fonctionnalités de calcul mathématique, de traitement de texte et de conversion unitaire.

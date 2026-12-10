@@ -3,10 +3,11 @@ from typing import Any
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from app.texte import est_palindrome, compter_voyelles, inverser
-from app.conversion import celsius_fahrenheit, km_miles, euros_devise
-from app.math import factorielle, est_premier, pgcd
-from app.reponse import ok, enregistrer_handlers
+
+from app.conversion import celsius_fahrenheit, euros_devise, kg_livres, km_miles
+from app.math import est_premier, factorielle, pgcd
+from app.reponse import enregistrer_handlers, ok
+from app.texte import compter_voyelles, est_palindrome, inverser
 
 app = FastAPI()
 enregistrer_handlers(app)
