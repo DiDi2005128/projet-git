@@ -3,11 +3,10 @@ from typing import Any
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-
-from app.conversion import celsius_fahrenheit, euros_devise, kg_livres, km_miles
-from app.math import est_premier, factorielle
-from app.reponse import enregistrer_handlers, ok
-from app.texte import compter_voyelles, est_palindrome, inverser
+from app.texte import est_palindrome, compter_voyelles, inverser
+from app.conversion import celsius_fahrenheit, km_miles, euros_devise, kg_livres
+from app.math import factorielle, est_premier
+from app.reponse import ok, enregistrer_handlers
 
 app = FastAPI()
 enregistrer_handlers(app)
@@ -161,3 +160,16 @@ def premier(n: int = 0):
         "nombre": n,
         "est_premier": est_premier(n)
     }
+
+
+@app.get("/pgcd")
+def route_pgcd(a: int, b: int):
+    try:
+        return {"a": a, "b": b, "resultat": pgcd(a, b)}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/sante")
+def sante():
+    return {"statut": "ok"}
